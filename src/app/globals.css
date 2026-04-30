@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #FAF8F4;
+  --bg-warm: #F2EDE3;
+  --ink: #1A1A1A;
+  --ink-soft: #4A4744;
+  --line: #D9D2C4;
+  --gold: #B8985A;
+  --gold-soft: #C9B077;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--ink);
+  background: var(--bg);
+  font-weight: 300;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer components {
+  .container-luxe {
+    @apply max-w-[1440px] mx-auto px-6 md:px-10;
+  }
+  .eyebrow {
+    @apply uppercase tracking-[0.4em] text-[0.7rem] font-medium;
+  }
+  .btn-line {
+    @apply inline-block px-9 py-4 border border-ink text-ink no-underline text-[0.72rem] uppercase tracking-[0.3em] transition-colors duration-300;
+  }
+  .btn-line:hover {
+    @apply bg-ink text-bg;
+  }
+  .btn-line-dark {
+    @apply inline-block px-9 py-4 border border-bg text-bg no-underline text-[0.72rem] uppercase tracking-[0.3em] transition-colors duration-300;
+  }
+  .btn-line-dark:hover {
+    @apply bg-bg text-ink;
+  }
+}
+
+/* ========== Italic emphasis helper for serif headings ==========
+   Markdown-style *italic* in CMS strings is rendered via the helper. */
+.luxe-italic em {
+  font-style: italic;
+  font-weight: 300;
+}
+
+/* Gentle fade-in on scroll */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s ease;
+}
+.fade-in.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Brand logo wall — grayscale → color on hover */
+.brand-logo {
+  max-height: 44px;
+  max-width: 140px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: grayscale(100%) brightness(0.5);
+  opacity: 0.6;
+  transition:
+    filter 0.3s ease,
+    opacity 0.3s ease;
+}
+.brand-logo:hover {
+  filter: grayscale(0%) brightness(1);
+  opacity: 1;
+}

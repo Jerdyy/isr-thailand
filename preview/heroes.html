@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ISR — Hero Options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #FAF8F4;
+    --bg-warm: #F2EDE3;
+    --ink: #1A1A1A;
+    --ink-soft: #4A4744;
+    --line: #D9D2C4;
+    --gold: #B8985A;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--ink); background: var(--bg);
+    font-weight: 300; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .label-bar {
+    background: var(--ink); color: #EAE5D9;
+    padding: 1.2rem 2.5rem;
+    font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .label-bar .name { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; letter-spacing: 0.2em; text-transform: none; font-style: italic; }
+
+  /* ============================================================
+     OPTION A — EDITORIAL SPLIT
+     ============================================================ */
+  .hero-a {
+    display: grid; grid-template-columns: 1fr 1fr;
+    min-height: 92vh; background: var(--bg);
+  }
+  .hero-a .left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 4rem 5rem;
+  }
+  .hero-a .left .eyebrow { font-size: 0.7rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); margin-bottom: 2.5rem; }
+  .hero-a .left h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5.4vw, 5.5rem);
+    font-weight: 300; line-height: 1.02;
+    letter-spacing: -0.01em; margin-bottom: 2.5rem;
+  }
+  .hero-a .left h1 em { font-style: italic; }
+  .hero-a .left p { color: var(--ink-soft); max-width: 420px; margin-bottom: 2.5rem; font-size: 0.98rem; line-height: 1.85; }
+  .hero-a .left .meta { display: flex; gap: 3rem; font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--ink-soft); }
+  .hero-a .right {
+    background-image: url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=1400&q=80');
+    background-size: cover; background-position: center;
+  }
+  @media (max-width: 900px) {
+    .hero-a { grid-template-columns: 1fr; }
+    .hero-a .left { padding: 4rem 1.5rem; order: 2; }
+    .hero-a .right { min-height: 60vh; order: 1; }
+  }
+
+  /* ============================================================
+     OPTION B — PURE TYPOGRAPHY (no hero image)
+     ============================================================ */
+  .hero-b {
+    min-height: 92vh; background: var(--bg-warm);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    padding: 5rem 2rem; text-align: center;
+  }
+  .hero-b .eyebrow { font-size: 0.72rem; letter-spacing: 0.5em; text-transform: uppercase; color: var(--gold); margin-bottom: 3rem; }
+  .hero-b h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 9vw, 8rem);
+    font-weight: 300; line-height: 1; letter-spacing: -0.015em;
+    max-width: 1200px;
+  }
+  .hero-b h1 em { font-style: italic; color: var(--gold); }
+  .hero-b .sub {
+    margin-top: 3rem; max-width: 540px;
+    color: var(--ink-soft); font-size: 1rem; line-height: 1.85;
+  }
+  .hero-b .gallery {
+    margin-top: 5rem; display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1rem; width: 100%; max-width: 1100px;
+  }
+  .hero-b .gallery div {
+    height: 220px; background-size: cover; background-position: center;
+  }
+  @media (max-width: 700px) { .hero-b .gallery { grid-template-columns: 1fr; } }
+
+  /* ============================================================
+     OPTION C — TRIPLE COLLAGE
+     ============================================================ */
+  .hero-c {
+    min-height: 92vh; position: relative;
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    overflow: hidden;
+  }
+  .hero-c .panel {
+    background-size: cover; background-position: center;
+    position: relative;
+  }
+  .hero-c .panel::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.05), rgba(0,0,0,0.55));
+  }
+  .hero-c .panel:nth-child(1) { background-image: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=80'); }
+  .hero-c .panel:nth-child(2) { background-image: url('https://images.unsplash.com/photo-1551918120-9739cb430c6d?auto=format&fit=crop&w=1200&q=80'); }
+  .hero-c .panel:nth-child(3) { background-image: url('https://images.unsplash.com/photo-1530541930197-ff16ac917b0e?auto=format&fit=crop&w=1200&q=80'); }
+  .hero-c .center-content {
+    position: absolute; inset: 0; z-index: 2;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; color: #fff; padding: 0 2rem;
+  }
+  .hero-c .center-content .eyebrow { font-size: 0.7rem; letter-spacing: 0.5em; text-transform: uppercase; opacity: 0.85; margin-bottom: 2rem; }
+  .hero-c .center-content h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.6rem, 6vw, 5.6rem);
+    font-weight: 300; line-height: 1.05; max-width: 960px;
+  }
+  .hero-c .center-content h1 em { font-style: italic; }
+  .hero-c .center-content p { margin-top: 2rem; max-width: 460px; opacity: 0.92; font-size: 0.95rem; }
+  @media (max-width: 700px) { .hero-c { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr 1fr; } }
+
+  /* ============================================================
+     OPTION D — INTIMATE CLOSE-UP
+     ============================================================ */
+  .hero-d {
+    min-height: 92vh; position: relative;
+    background-image:
+      linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.3) 100%),
+      url('https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=2000&q=80');
+    background-size: cover; background-position: center;
+    color: #fff; display: flex; align-items: center;
+  }
+  .hero-d .content { padding: 0 5rem; max-width: 720px; }
+  .hero-d .content .eyebrow { font-size: 0.72rem; letter-spacing: 0.5em; text-transform: uppercase; opacity: 0.9; margin-bottom: 2rem; }
+  .hero-d .content h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.6rem, 5.5vw, 5rem);
+    font-weight: 300; line-height: 1.05; letter-spacing: -0.005em;
+  }
+  .hero-d .content h1 em { font-style: italic; }
+  .hero-d .content p { margin-top: 2rem; max-width: 440px; opacity: 0.92; font-size: 0.98rem; line-height: 1.8; }
+  @media (max-width: 700px) { .hero-d .content { padding: 0 1.5rem; } }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<div class="label-bar">
+  <span>Option A · Editorial Split</span>
+  <span class="name">For dialogue between word & image</span>
+</div>
+<section class="hero-a">
+  <div class="left">
+    <div class="eyebrow">ISR · Since 2003</div>
+    <h1>The art of<br/><em>hospitality,</em><br/>refined.</h1>
+    <p>For two decades, ISR has equipped Thailand's most celebrated hotels and restaurants with thoughtfully curated tableware and bespoke design.</p>
+    <div class="meta"><span>— Bangkok</span><span>— Worldwide Maisons</span></div>
+  </div>
+  <div class="right"></div>
+</section>
+
+<!-- ============================================================ -->
+<div class="label-bar">
+  <span>Option B · Pure Typography</span>
+  <span class="name">Most Dior-like — type does the work</span>
+</div>
+<section class="hero-b">
+  <div class="eyebrow">ISR Thailand · Hospitality Solutions</div>
+  <h1>Crafted for the<br/>art of <em>hospitality</em>.</h1>
+  <p class="sub">Curated tableware, bespoke design, and sustainable solutions for the world's most discerning houses.</p>
+  <div class="gallery">
+    <div style="background-image: url('https://images.unsplash.com/photo-1551776235-dde6d482980b?auto=format&fit=crop&w=800&q=80');"></div>
+    <div style="background-image: url('https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=800&q=80');"></div>
+    <div style="background-image: url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80');"></div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<div class="label-bar">
+  <span>Option C · Triple Collage</span>
+  <span class="name">Magazine cover energy</span>
+</div>
+<section class="hero-c">
+  <div class="panel"></div>
+  <div class="panel"></div>
+  <div class="panel"></div>
+  <div class="center-content">
+    <div class="eyebrow">ISR · Bangkok</div>
+    <h1>Three pillars.<br/>One <em>vision</em> of hospitality.</h1>
+    <p>Curated. Bespoke. Sustainable.</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<div class="label-bar">
+  <span>Option D · Intimate Close-up</span>
+  <span class="name">Subject-focused, product-led</span>
+</div>
+<section class="hero-d">
+  <div class="content">
+    <div class="eyebrow">ISR Thailand</div>
+    <h1>In the <em>quiet details,</em><br/>a guest is moved.</h1>
+    <p>Tableware, glassware, and bespoke pieces — sourced and crafted for hotels and restaurants that hold every detail sacred.</p>
+  </div>
+</section>
+
+<div class="label-bar" style="background: var(--bg-warm); color: var(--ink);">
+  <span>End of Options · Pick A, B, C, or D</span>
+  <span class="name">All four are buildable in the final site</span>
+</div>
+
+</body>
+</html>

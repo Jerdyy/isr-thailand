@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ISR (Thailand) — Crafted for the Art of Hospitality</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #FAF8F4;
+    --bg-warm: #F2EDE3;
+    --ink: #1A1A1A;
+    --ink-soft: #4A4744;
+    --line: #D9D2C4;
+    --gold: #B8985A;
+    --gold-soft: #C9B077;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.6;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+  }
+  .serif { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; }
+  .uppercase-tight { text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.72rem; font-weight: 500; }
+  .container { max-width: 1440px; margin: 0 auto; padding: 0 2.5rem; }
+  @media (max-width: 768px) { .container { padding: 0 1.25rem; } }
+
+  /* ========== TOP BAR ========== */
+  .topbar {
+    background: var(--ink);
+    color: #EAE5D9;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.6rem 0;
+    text-align: center;
+    font-weight: 400;
+  }
+  .topbar a { color: inherit; text-decoration: none; opacity: 0.7; margin: 0 0.6rem; }
+  .topbar a:hover { opacity: 1; }
+  .topbar .sep { opacity: 0.3; }
+
+  /* ========== HEADER ========== */
+  header {
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(8px);
+    background: rgba(250, 248, 244, 0.92);
+  }
+  .header-inner {
+    display: flex; flex-direction: column; align-items: center;
+    padding: 1.4rem 0 1rem;
+  }
+  .logo {
+    display: inline-block; line-height: 0;
+    text-decoration: none;
+  }
+  .logo img { height: 80px; width: auto; display: block; }
+  @media (max-width: 700px) { .logo img { height: 60px; } }
+  nav.main {
+    margin-top: 1.1rem;
+    display: flex; gap: 2.6rem;
+    flex-wrap: wrap; justify-content: center;
+  }
+  nav.main a {
+    color: var(--ink); text-decoration: none;
+    font-size: 0.74rem; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.22em;
+    padding: 0.3rem 0;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s;
+  }
+  nav.main a:hover { border-color: var(--ink); }
+
+  /* ========== HERO (Option D — Intimate Close-up) ========== */
+  .hero {
+    min-height: 78vh; position: relative;
+    background-image:
+      linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.35) 100%),
+      url('https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=2200&q=85');
+    background-size: cover; background-position: center;
+    color: #fff;
+    display: flex; align-items: center;
+  }
+  .hero-content {
+    padding: 0 4rem;
+    max-width: 600px;
+  }
+  @media (max-width: 700px) { .hero-content { padding: 0 1.5rem; } }
+  .hero .eyebrow {
+    font-size: 0.68rem; letter-spacing: 0.45em; text-transform: uppercase;
+    opacity: 0.9; margin-bottom: 1.6rem; font-weight: 400;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4.2vw, 3.8rem);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.005em;
+  }
+  .hero h1 em { font-style: italic; font-weight: 300; }
+  .hero p { margin-top: 1.6rem; max-width: 400px; opacity: 0.92; font-weight: 300; font-size: 0.92rem; line-height: 1.75; }
+  .hero-scroll {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    font-size: 0.65rem; letter-spacing: 0.4em; text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  /* ========== STATEMENT ========== */
+  .statement {
+    padding: 9rem 0; text-align: center;
+  }
+  .statement .eyebrow { font-size: 0.7rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); margin-bottom: 2rem; }
+  .statement h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 3.6vw, 3rem);
+    font-weight: 300; line-height: 1.25;
+    max-width: 920px; margin: 0 auto 2rem;
+    letter-spacing: -0.005em;
+  }
+  .statement h2 em { font-style: italic; }
+  .statement p {
+    max-width: 620px; margin: 0 auto;
+    color: var(--ink-soft); font-weight: 300;
+    font-size: 0.98rem; line-height: 1.85;
+  }
+  .divider { width: 40px; height: 1px; background: var(--gold); margin: 2.5rem auto; }
+
+  /* ========== SOLUTIONS ========== */
+  .solutions { padding: 6rem 0 9rem; background: var(--bg-warm); }
+  .section-head { text-align: center; margin-bottom: 5rem; }
+  .section-head .eyebrow { font-size: 0.7rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.4rem; display: block; }
+  .section-head h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    font-weight: 300; line-height: 1.15;
+  }
+  .section-head h3 em { font-style: italic; }
+  .solutions-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+  }
+  @media (max-width: 900px) { .solutions-grid { grid-template-columns: 1fr; } }
+  .solution-card {
+    background: var(--bg);
+    overflow: hidden;
+    transition: transform 0.5s ease;
+  }
+  .solution-card:hover { transform: translateY(-6px); }
+  .solution-card .img {
+    height: 360px; background-size: cover; background-position: center;
+  }
+  .solution-card .body { padding: 2rem 1.8rem 2.4rem; }
+  .solution-card .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem; color: var(--gold); margin-bottom: 1rem; letter-spacing: 0.3em;
+  }
+  .solution-card h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem; font-weight: 400; margin-bottom: 0.8rem; line-height: 1.2;
+  }
+  .solution-card p { font-size: 0.88rem; color: var(--ink-soft); line-height: 1.7; }
+  .solution-card .more {
+    display: inline-block; margin-top: 1.4rem;
+    font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+    text-decoration: none; color: var(--ink); border-bottom: 1px solid var(--ink);
+    padding-bottom: 2px;
+  }
+
+  /* ========== PROJECTS ========== */
+  .projects { padding: 9rem 0; }
+  .projects-grid {
+    display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.5rem;
+  }
+  .proj { position: relative; overflow: hidden; cursor: pointer; }
+  .proj img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s ease; }
+  .proj:hover img { transform: scale(1.04); }
+  .proj .label {
+    position: absolute; bottom: 1.4rem; left: 1.4rem; color: #fff;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+  }
+  .proj .label .place { font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; opacity: 0.85; margin-bottom: 0.4rem; }
+  .proj .label .name { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 400; }
+  .proj.lg { grid-column: span 8; height: 560px; }
+  .proj.sm { grid-column: span 4; height: 560px; }
+  .proj.md { grid-column: span 6; height: 420px; }
+  @media (max-width: 900px) {
+    .proj.lg, .proj.sm, .proj.md { grid-column: span 12; height: 320px; }
+  }
+  .projects-cta { text-align: center; margin-top: 4rem; }
+  .btn-line {
+    display: inline-block; padding: 1rem 2.4rem;
+    border: 1px solid var(--ink); color: var(--ink);
+    text-decoration: none; font-size: 0.72rem;
+    text-transform: uppercase; letter-spacing: 0.3em;
+    transition: all 0.3s;
+  }
+  .btn-line:hover { background: var(--ink); color: var(--bg); }
+  .btn-line.dark { border-color: var(--bg); color: var(--bg); }
+  .btn-line.dark:hover { background: var(--bg); color: var(--ink); }
+
+  /* ========== COLLECTION ========== */
+  .collection { padding: 8rem 0 9rem; background: var(--bg-warm); }
+  .collection-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+  }
+  @media (max-width: 1100px) { .collection-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .collection-grid { grid-template-columns: 1fr; } }
+  .col-item { text-align: center; }
+  .col-item .img {
+    height: 380px; background-size: cover; background-position: center;
+    margin-bottom: 1.4rem;
+  }
+  .col-item h5 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 400; margin-bottom: 0.4rem;
+  }
+  .col-item .cat { font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); }
+
+  /* ========== SUSTAINABILITY ========== */
+  .sustain {
+    padding: 8rem 0; display: grid;
+    grid-template-columns: 1fr 1fr; gap: 0;
+    align-items: stretch;
+  }
+  @media (max-width: 900px) { .sustain { grid-template-columns: 1fr; } }
+  .sustain .img {
+    background-image: url('https://images.unsplash.com/photo-1530541930197-ff16ac917b0e?auto=format&fit=crop&w=1200&q=80');
+    background-size: cover; background-position: center;
+    min-height: 600px;
+  }
+  .sustain .content { padding: 0 5rem; display: flex; flex-direction: column; justify-content: center; }
+  @media (max-width: 900px) { .sustain .content { padding: 4rem 1.5rem; } }
+  .sustain .eyebrow { font-size: 0.7rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; }
+  .sustain h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.4vw, 3rem);
+    font-weight: 300; line-height: 1.15; margin-bottom: 2rem;
+  }
+  .sustain p { color: var(--ink-soft); font-size: 0.95rem; line-height: 1.85; max-width: 480px; margin-bottom: 1.4rem; }
+
+  /* ========== PARTNERS ========== */
+  .partners { padding: 7rem 0; text-align: center; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .partners h6 { font-size: 0.7rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 3rem; }
+  .partner-row {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 3rem 4rem; align-items: center;
+  }
+  .partner-row img {
+    max-height: 44px; max-width: 140px; width: auto; height: auto;
+    object-fit: contain;
+    filter: grayscale(100%) brightness(0.5);
+    opacity: 0.6; transition: opacity 0.3s, filter 0.3s;
+  }
+  .partner-row img:hover { opacity: 1; filter: grayscale(0%) brightness(1); }
+  .partner-row span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; letter-spacing: 0.15em;
+    color: var(--ink-soft); opacity: 0.7; transition: opacity 0.3s;
+  }
+  .partner-row span:hover { opacity: 1; }
+
+  /* ========== CTA ========== */
+  .cta { padding: 10rem 0; background: var(--ink); color: var(--bg); text-align: center; }
+  .cta .eyebrow { color: var(--gold-soft); font-size: 0.7rem; letter-spacing: 0.4em; text-transform: uppercase; margin-bottom: 2rem; }
+  .cta h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 300; line-height: 1.15;
+    max-width: 800px; margin: 0 auto 2.5rem;
+  }
+  .cta h3 em { font-style: italic; }
+  .cta p { max-width: 520px; margin: 0 auto 3rem; opacity: 0.75; font-weight: 300; }
+  .cta-actions { display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap; }
+
+  /* ========== FOOTER ========== */
+  footer { background: var(--bg-warm); padding: 5rem 0 2rem; }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+    padding-bottom: 4rem; border-bottom: 1px solid var(--line);
+  }
+  @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 500px) { .footer-grid { grid-template-columns: 1fr; } }
+  .footer-grid h6 {
+    font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+    margin-bottom: 1.5rem; font-weight: 500;
+  }
+  .footer-grid p, .footer-grid a {
+    font-size: 0.85rem; color: var(--ink-soft); text-decoration: none;
+    line-height: 2; display: block; font-weight: 300;
+  }
+  .footer-grid a:hover { color: var(--ink); }
+  .footer-logo { margin-bottom: 1.4rem; line-height: 0; }
+  .footer-logo img { height: 64px; width: auto; }
+  .footer-bottom {
+    display: flex; justify-content: space-between; padding-top: 2rem;
+    font-size: 0.72rem; color: var(--ink-soft); flex-wrap: wrap; gap: 1rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* ========== UTIL ========== */
+  .fade-in { opacity: 0; transform: translateY(20px); transition: all 0.9s ease; }
+  .fade-in.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <a href="#">EN</a><span class="sep">/</span><a href="#">TH</a><span class="sep">/</span><a href="#">中文</a>
+  <span class="sep" style="margin: 0 1.5rem;">|</span>
+  Hospitality Solutions for Hotels &amp; Restaurants
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="container header-inner">
+    <a href="#" class="logo"><img src="ISR_logo.PNG" alt="ISR Thailand" /></a>
+    <nav class="main">
+      <a href="#about">About</a>
+      <a href="#solutions">Solutions</a>
+      <a href="#collection">Collection</a>
+      <a href="#projects">Projects</a>
+      <a href="#sustain">Sustainability</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="eyebrow">ISR Thailand · Since 2003</p>
+    <h1>In the <em>quiet details,</em><br/>a guest is moved.</h1>
+    <p>Tableware, glassware, and bespoke pieces — sourced and crafted for hotels and restaurants that hold every detail sacred.</p>
+  </div>
+  <div class="hero-scroll">Scroll ↓</div>
+</section>
+
+<!-- STATEMENT -->
+<section class="statement" id="about">
+  <div class="container">
+    <p class="eyebrow">The House of ISR</p>
+    <h2>A <em>design-led</em> hospitality solution provider — partnering with brands that define <em>refinement</em>, taste, and the unforgettable guest experience.</h2>
+    <div class="divider"></div>
+    <p>For over two decades, ISR has equipped Thailand's most celebrated luxury hotels and fine-dining establishments with thoughtfully curated collections from the world's leading houses — and bespoke pieces created in collaboration with our clients.</p>
+  </div>
+</section>
+
+<!-- SOLUTIONS -->
+<section class="solutions" id="solutions">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Our Expertise</span>
+      <h3>Three pillars of <em>elevated experience</em></h3>
+    </div>
+    <div class="solutions-grid">
+      <div class="solution-card">
+        <div class="img" style="background-image: url('https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=900&q=80');"></div>
+        <div class="body">
+          <div class="num">— 01</div>
+          <h4>Hospitality Solutions</h4>
+          <p>End-to-end outfitting for luxury hotels, resorts, and fine-dining venues — from front-of-house porcelain to back-of-house functionality.</p>
+          <a href="#" class="more">Discover →</a>
+        </div>
+      </div>
+      <div class="solution-card">
+        <div class="img" style="background-image: url('https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=900&q=80');"></div>
+        <div class="body">
+          <div class="num">— 02</div>
+          <h4>Custom &amp; Bespoke</h4>
+          <p>Pieces designed in dialogue with your brand — material, silhouette, and signature finish, considered down to the last detail.</p>
+          <a href="#" class="more">Commission →</a>
+        </div>
+      </div>
+      <div class="solution-card">
+        <div class="img" style="background-image: url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=80');"></div>
+        <div class="body">
+          <div class="num">— 03</div>
+          <h4>Sustainable Concepts</h4>
+          <p>Conscious materials and circular thinking — for properties that hold environmental responsibility as a part of their identity.</p>
+          <a href="#" class="more">Explore →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Selected Works</span>
+      <h3>Trusted by houses of <em>distinction</em></h3>
+    </div>
+    <div class="projects-grid">
+      <div class="proj lg">
+        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=80" alt="" />
+        <div class="label"><div class="place">Bangkok · 2024</div><div class="name">The Athenee Hotel</div></div>
+      </div>
+      <div class="proj sm">
+        <img src="https://images.unsplash.com/photo-1551918120-9739cb430c6d?auto=format&fit=crop&w=900&q=80" alt="" />
+        <div class="label"><div class="place">Phuket · 2023</div><div class="name">Trisara Resort</div></div>
+      </div>
+      <div class="proj md">
+        <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=80" alt="" />
+        <div class="label"><div class="place">Chiang Mai · 2024</div><div class="name">Four Seasons Tented Camp</div></div>
+      </div>
+      <div class="proj md">
+        <img src="https://images.unsplash.com/photo-1587574293340-e0011c4e8ecf?auto=format&fit=crop&w=1200&q=80" alt="" />
+        <div class="label"><div class="place">Bangkok · 2022</div><div class="name">Mandarin Oriental</div></div>
+      </div>
+    </div>
+    <div class="projects-cta">
+      <a href="#" class="btn-line">View Full Portfolio</a>
+    </div>
+  </div>
+</section>
+
+<!-- COLLECTION -->
+<section class="collection" id="collection">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Curated Collection</span>
+      <h3>The <em>essentials</em>, refined</h3>
+    </div>
+    <div class="collection-grid">
+      <div class="col-item">
+        <div class="img" style="background-image: url('https://isrthailand.com/wp-content/uploads/2024/09/churchill-stonecast-crockery1.jpg');"></div>
+        <div class="cat">Tableware</div>
+        <h5>Porcelain &amp; Fine China</h5>
+      </div>
+      <div class="col-item">
+        <div class="img" style="background-image: url('https://isrthailand.com/wp-content/uploads/2024/09/p1022222-5_2048x20481.png');"></div>
+        <div class="cat">Glassware</div>
+        <h5>Crystal &amp; Stemware</h5>
+      </div>
+      <div class="col-item">
+        <div class="img" style="background-image: url('https://isrthailand.com/wp-content/uploads/2025/06/Steak-Knife.jpg');"></div>
+        <div class="cat">Cutlery</div>
+        <h5>Flatware &amp; Steak Knives</h5>
+      </div>
+      <div class="col-item">
+        <div class="img" style="background-image: url('https://isrthailand.com/wp-content/uploads/2024/09/chafing-dishes_01.png');"></div>
+        <div class="cat">Service</div>
+        <h5>Buffet &amp; Chafing</h5>
+      </div>
+    </div>
+    <div class="projects-cta">
+      <a href="#" class="btn-line">Browse Collection</a>
+    </div>
+  </div>
+</section>
+
+<!-- SUSTAINABILITY -->
+<section class="sustain" id="sustain">
+  <div class="img"></div>
+  <div class="content">
+    <div class="eyebrow">Sustainability</div>
+    <h3>Hospitality with a <em>lighter footprint</em></h3>
+    <p>From bamboo-based materials to recycled crystal, we work with houses that share our commitment to enduring beauty and environmental responsibility.</p>
+    <p>Our partners — including EKOBO and Stölzle Lausitz — pioneer materials and processes that reduce waste without compromising on the artistry guests have come to expect.</p>
+    <div style="margin-top: 1.5rem;">
+      <a href="#" class="btn-line">Read Our Approach</a>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="partners">
+  <div class="container">
+    <h6>Maisons We Represent</h6>
+    <div class="partner-row">
+      <img src="https://isrthailand.com/wp-content/uploads/2026/04/WMF-Logo-3.png" alt="WMF" />
+      <img src="https://isrthailand.com/wp-content/uploads/2024/03/Rosenthal1.jpg" alt="Rosenthal" />
+      <img src="https://isrthailand.com/wp-content/uploads/2024/03/Hepp1.jpg" alt="Hepp" />
+      <img src="https://isrthailand.com/wp-content/uploads/2024/09/Churchill-Logo1-e1726128723121.jpg" alt="Churchill" />
+      <img src="https://isrthailand.com/wp-content/uploads/2024/11/Narumi.png1_-e1731318129828.png" alt="Narumi" />
+      <img src="https://isrthailand.com/wp-content/uploads/2024/11/ekoobo.png" alt="EKOBO" />
+      <span>Stölzle Lausitz</span>
+      <span>Frilich</span>
+      <span>Claude Dozorme</span>
+      <span>Andy Mannhart</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <div class="container">
+    <p class="eyebrow">Begin a Conversation</p>
+    <h3>Let us shape an <em>experience</em><br/>worthy of your guests.</h3>
+    <p>Speak with our team about your project, request our catalogue, or arrange a private showroom visit in Bangkok.</p>
+    <div class="cta-actions">
+      <a href="#" class="btn-line dark">Request a Quotation</a>
+      <a href="#" class="btn-line dark">Download Catalogue</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo"><img src="ISR_logo.PNG" alt="ISR Thailand" /></div>
+        <p style="max-width: 320px;">ISR (Thailand) Company Limited<br/>Hotel &amp; Restaurant Supplies, established to elevate the hospitality experience.</p>
+      </div>
+      <div>
+        <h6>Visit</h6>
+        <p>14/33–34 Moo 15<br/>Bang Kaeo, Bang Phli<br/>Samut Prakan 10540<br/>Thailand</p>
+      </div>
+      <div>
+        <h6>Contact</h6>
+        <a href="mailto:somruetai.cherry@isrthailand.com">somruetai.cherry@<br/>isrthailand.com</a>
+        <a href="tel:0849291465">+66 84 929 1465</a>
+        <a href="tel:0849356265">+66 84 935 6265</a>
+        <a href="#">LINE Official</a>
+      </div>
+      <div>
+        <h6>Navigate</h6>
+        <a href="#about">About</a>
+        <a href="#solutions">Solutions</a>
+        <a href="#collection">Collection</a>
+        <a href="#projects">Projects</a>
+        <a href="#sustain">Sustainability</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ISR (Thailand) Co., Ltd. All rights reserved.</span>
+      <span>Crafted in Bangkok</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // gentle fade on scroll
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.statement, .solution-card, .proj, .col-item, .sustain .content').forEach(el => {
+    el.classList.add('fade-in'); obs.observe(el);
+  });
+</script>
+
+</body>
+</html>
